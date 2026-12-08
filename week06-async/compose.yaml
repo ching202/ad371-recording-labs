@@ -1,0 +1,44 @@
+name: ad371-async
+services:
+  broker:
+    image: rabbitmq:4-management
+    hostname: broker
+    ports: ["127.0.0.1:15672:15672"]
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: local-demo-only
+    volumes: ["broker-data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  store:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "always"]
+    volumes: ["status-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+  api:
+    build: .
+    ports: ["127.0.0.1:8060:3000"]
+    environment: &env
+      AMQP_URL: amqp://lab:local-demo-only@broker
+      REDIS_URL: redis://store:6379
+    depends_on:
+      broker: {condition: service_healthy}
+      store: {condition: service_healthy}
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["node", "worker.mjs"]
+    environment: *env
+    depends_on:
+      broker: {condition: service_healthy}
+      store: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  broker-data:
+  status-data:

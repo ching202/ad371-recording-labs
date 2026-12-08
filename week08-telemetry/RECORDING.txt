@@ -1,0 +1,6 @@
+0:00–1:30 — Show the topology, app.mjs and alerts.yml. Explain the low-volume alert risk and minimum-traffic guard, plus bounded route labels and correlation IDs in logs.
+1:30–3:00 — Open http://localhost:8080. Visit fast, slow and error endpoints. Run docker compose logs --tail 12 app. Show JSON fields and error stack. Open http://localhost:8080/metrics and http://localhost:9090/targets; point out histogram buckets and target UP.
+3:00–5:15 — Open http://localhost:9090/alerts. In another terminal run node incident.mjs 65. Show the rule move from inactive to pending and firing. Open http://localhost:8080/notifications to show local delivery. Keep DevTools Network visible briefly to distinguish intentional 500s from normal 200s.
+5:15–6:30 — After the error loop stops, show recovery (roughly one minute for the rolling window). Explain grouping, minimum traffic, an actionable runbook, and the need for low-traffic canaries in production. Finish within 5–7 minutes.
+
+Screen and webcam simultaneously. Target 6:15. Do not claim unobserved results.

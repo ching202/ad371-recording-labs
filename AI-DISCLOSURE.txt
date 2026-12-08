@@ -1,0 +1,11 @@
+Prepared with OpenAI Codex on December 8, 2026.
+
+User request (verbatim):
+"Okay lets work on the 371 assignments that need recordings. Can you prepare everything so I just have to record?"
+
+Follow-up (verbatim):
+"What if we did the assignments and not the recordings? What would we get for a grade?"
+
+The assignment specifications were read directly from Canvas. Codex is generating the implementation, documentation, diagrams, and recording aids. Do not claim that you independently authored or manually corrected the generated code. Review and understand it before presenting it.
+
+No video, personal project hours, peer review, or successful test result is claimed without corresponding evidence. Actual validation outcomes are recorded separately. Any intentionally defective teaching example is labeled as such; it is not evidence of an accidental historical AI error.

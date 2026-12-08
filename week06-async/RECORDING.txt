@@ -1,0 +1,7 @@
+0:00–1:30 — Show this README architecture and common.mjs / worker.mjs. Explain durable publish confirms versus consumer ACK. Disclose Codex assistance and the actual shutdown-test defect. Explain duplicate protection and DLQ.
+1:30–3:15 — Open http://localhost:8060. Open browser DevTools > Network. Click Submit one job. Point out POST 202, job ID, measured response time, then GET polling and completed state after about four seconds. Explain that network time varies.
+3:15–4:00 — Click Submit 5 jobs. In another PowerShell terminal run: docker compose exec broker rabbitmqctl list_queues name messages_ready messages_unacknowledged
+4:00–5:15 — Run docker compose kill -s SIGKILL worker. Submit two jobs while it is stopped. Show queued status. Run docker compose start worker. Show completion and run docker compose logs --tail 20 worker to show ACK and redelivery.
+5:15–6:30 — Explain burst buffering and failure isolation, plus eventual consistency and broker operations. Explain the producer/status atomicity limitation. Finish between 5:00 and 7:00.
+
+Screen and webcam simultaneously. Target 6:15. Do not claim unobserved results.

@@ -1,0 +1,6 @@
+0:00–1:30 — Show architecture and audit. Explain why the shared Redis cache survives changes in the app pool and why local Maps would not. Describe the actual gateway transition bug and correction.
+1:30–3:00 — In PowerShell run curl.exe -i -w "Time: %{time_total}s" http://localhost:8070/api/data/recording1 twice. Use a new key each rehearsal. Compare X-Cache MISS/HIT and times. Run docker compose exec redis redis-cli TTL data:recording1 twice a few seconds apart.
+3:00–5:00 — In terminal A run powershell -ExecutionPolicy Bypass -File .\autoscale.ps1 -Seconds 180. In terminal B run node load.mjs 60 10. Show live CPU decisions and docker compose ps. The count should grow from two toward four without manually issuing a scale command.
+5:00–6:30 — Stop/finish the load and show the cooldown holds capacity, then scales back to two. Explain caching reduces repeated work while autoscaling handles uncacheable bursts. If your machine is slower, start the load earlier and use the waiting time to explain the policy. Finish within 5–7 minutes.
+
+Screen and webcam simultaneously. Target 6:15. Do not claim unobserved results.

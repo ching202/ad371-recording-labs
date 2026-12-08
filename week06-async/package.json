@@ -1,0 +1,1 @@
+{"name":"ad371-async-report-lab","version":"1.0.0","private":true,"type":"module","dependencies":{"express":"5.1.0","amqplib":"0.10.9","redis":"5.8.3"}}

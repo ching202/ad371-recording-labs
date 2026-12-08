@@ -1,0 +1,63 @@
+{
+  "testedAt": "2026-12-08T20:47:38.613Z",
+  "rows": [
+    {
+      "test": "202 and complete",
+      "id": "ed699f3f-ce04-4af4-957f-187838978a33",
+      "status": "queued",
+      "ms": 98.25370000000001,
+      "final": "completed",
+      "under100ms": true
+    },
+    {
+      "test": "burst",
+      "ids": [
+        "6b74823d-31f3-4e23-8474-5ab7a13e3299",
+        "35601fa7-5362-4b70-97e8-ea3afc15843a",
+        "8f10015e-47ae-4825-8b9c-d7f6aa07469e",
+        "d19d4fca-572a-4da2-b0c4-48581ae6b5cf",
+        "001345af-9a8d-492e-aaa5-ee2a753ef8d9"
+      ],
+      "queue": "Timeout: 60.0 seconds ...\nListing queues for vhost / ...\nname\tmessages_ready\tmessages_unacknowledged\nreports.dead\t1\t0\nreports\t4\t1\n"
+    },
+    {
+      "test": "ingestion while worker stopped",
+      "jobs": [
+        {
+          "id": "b7aacc4a-a567-45e5-9282-620d67d807f6",
+          "status": "queued",
+          "ms": 10.94250000000011
+        },
+        {
+          "id": "5750dd43-149f-4552-b685-ebff34edca8d",
+          "status": "queued",
+          "ms": 13.627400000000307
+        }
+      ]
+    },
+    {
+      "test": "crash recovery",
+      "completed": 7
+    },
+    {
+      "test": "NACK and retry",
+      "result": {
+        "id": "229847a5-00ea-426d-8857-c7cb01cbb225",
+        "title": "QA report",
+        "mode": "retry-once",
+        "status": "completed",
+        "attempts": "2",
+        "result": "Report ready: QA report"
+      }
+    },
+    {
+      "test": "poison isolated",
+      "queue": "Timeout: 60.0 seconds ...\nListing queues for vhost / ...\nname\tmessages_ready\nreports.dead\t2\nreports\t0\n"
+    },
+    {
+      "test": "duplicate redelivery",
+      "before": "18",
+      "after": "18"
+    }
+  ]
+}

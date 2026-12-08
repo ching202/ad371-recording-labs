@@ -1,0 +1,15 @@
+Performance & Elasticity: Caching Strategies and Dynamic Auto-Scaling
+
+Live Demo URL: N/A - Local Docker Architecture
+GitHub Repository: https://github.com/ching202/ad371-recording-labs/tree/main/week07-scaling
+Video Demonstration: [ADD YOUR REAL UNLISTED OR PUBLIC VIDEO URL]
+
+AI disclosure: Prepared with OpenAI Codex. Source, audit and actual test evidence are in the repository.
+
+Suggested timestamps (update to match the actual recording):
+0:00 Architecture and AI audit
+1:30 Live functionality
+3:00 QA and failure/load test
+5:15 Conclusions
+
+Recording not yet supplied. This file is a submission template, not proof of a completed recording.

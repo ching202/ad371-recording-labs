@@ -1,0 +1,14 @@
+import express from 'express';import pino from 'pino';import {randomUUID} from 'node:crypto';import client from 'prom-client';
+const logger=pino({base:null,timestamp:()=>`,"timestamp":"${new Date().toISOString()}"`,formatters:{level:label=>({level:label.toUpperCase()})}}),app=express();app.use(express.json({limit:'100kb'}));
+const requests=new client.Counter({name:'http_requests_total',help:'Completed user API requests',labelNames:['method','route','status_code']});
+const duration=new client.Histogram({name:'http_request_duration_seconds',help:'User API latency in seconds',labelNames:['method','route'],buckets:[.005,.01,.025,.05,.1,.25,.5,1,2,5]});
+const active=new client.Gauge({name:'http_active_requests',help:'Current user API requests'});let alerts=[];let errors=0;
+app.use((req,res,next)=>{if(!req.path.startsWith('/api/'))return next();const id=randomUUID(),start=performance.now();res.set('X-Request-ID',id);req.requestId=id;active.inc();res.on('finish',()=>{const route=req.route?.path||'unmatched';const elapsed=(performance.now()-start)/1000;requests.inc({method:req.method,route,status_code:String(res.statusCode)});duration.observe({method:req.method,route},elapsed);active.dec();logger[res.statusCode>=500?'error':'info']({method:req.method,path:route,route,status_code:res.statusCode,correlationId:id,duration_ms:elapsed*1000,...(req.failure?{err:req.failure}:{})},'request_completed');});next();});
+app.get('/api/fast',(req,res)=>res.json({ok:true,requestId:req.requestId}));
+app.get('/api/slow',async(req,res)=>{await new Promise(r=>setTimeout(r,800));res.json({ok:true,requestId:req.requestId});});
+app.get('/api/error',(req,res)=>{errors++;if(errors%2===0){return res.json({ok:true,requestId:req.requestId});}req.failure=new Error('Intentional synthetic dependency failure');res.status(500).json({error:'Injected test failure',requestId:req.requestId});});
+app.get('/metrics',async(req,res)=>res.set('Content-Type',client.register.contentType).send(await client.register.metrics()));
+app.post('/alerts',(req,res)=>{alerts.push({received:new Date().toISOString(),...req.body});alerts=alerts.slice(-20);logger.warn({status:req.body.status,alerts:req.body.alerts},'alert_notification_received');res.sendStatus(200);});
+app.get('/notifications',(req,res)=>res.json(alerts));
+app.get('/',(req,res)=>res.send('<html><title>Telemetry Lab</title><style>body{font:22px system-ui;background:#101c30;color:white;margin:60px}a{color:#56dfbf}li{margin:20px}</style><h1>From request to actionable alert</h1><p>Application → JSON logs and /metrics → Prometheus → Alertmanager → Local webhook</p><ul><li><a href="/api/fast">Fast request</a></li><li><a href="/api/slow">Slow request (800 ms)</a></li><li><a href="/api/error">Intermittent injected error</a></li><li><a href="/metrics">Prometheus metrics</a></li><li><a href="/notifications">Received alert notifications</a></li></ul></html>'));
+app.listen(3000,()=>logger.info({port:3000},'listening'));

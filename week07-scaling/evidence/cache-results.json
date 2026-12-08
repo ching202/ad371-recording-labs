@@ -1,0 +1,33 @@
+{
+  "testedAt": "2026-12-08T20:52:49.525Z",
+  "rows": [
+    {
+      "status": 200,
+      "cache": "MISS",
+      "replica": "cb2a760f5981",
+      "milliseconds": 563.4314
+    },
+    {
+      "status": 200,
+      "cache": "HIT",
+      "replica": "7696510aba41",
+      "milliseconds": 7.0340000000001055
+    },
+    {
+      "status": 200,
+      "cache": "HIT",
+      "replica": "ed4660e81da6",
+      "milliseconds": 8.278999999999996
+    },
+    {
+      "status": 200,
+      "cache": "HIT",
+      "replica": "0152cb9ce4f1",
+      "milliseconds": 5.822000000000003
+    }
+  ],
+  "ttl": [
+    60,
+    57
+  ]
+}

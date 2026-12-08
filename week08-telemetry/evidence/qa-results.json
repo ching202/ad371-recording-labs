@@ -1,0 +1,227 @@
+{
+  "events": [
+    {
+      "route": "fast",
+      "status": 200,
+      "id": "9905ad0a-c9c7-4132-a1c3-d6870236ddcc"
+    },
+    {
+      "route": "slow",
+      "status": 200,
+      "id": "d3ffc6c3-5873-4845-8142-5e1ed476f032"
+    },
+    {
+      "route": "error",
+      "status": 500,
+      "id": "0cb5b515-4ccb-46c8-990b-475038debfb6"
+    }
+  ],
+  "targets": [
+    {
+      "discoveredLabels": {
+        "__address__": "app:3000",
+        "__metrics_path__": "/metrics",
+        "__scheme__": "http",
+        "__scrape_interval__": "5s",
+        "__scrape_timeout__": "5s",
+        "job": "web-app"
+      },
+      "labels": {
+        "instance": "app:3000",
+        "job": "web-app"
+      },
+      "scrapePool": "web-app",
+      "scrapeUrl": "http://app:3000/metrics",
+      "globalUrl": "http://app:3000/metrics",
+      "lastError": "",
+      "lastScrape": "2026-12-08T20:46:21.045343044Z",
+      "lastScrapeDuration": 0.001267751,
+      "health": "up",
+      "scrapeInterval": "5s",
+      "scrapeTimeout": "5s"
+    }
+  ],
+  "states": [
+    {
+      "at": "2026-12-08T20:46:23.785Z",
+      "state": "inactive"
+    },
+    {
+      "at": "2026-12-08T20:46:26.303Z",
+      "state": "inactive"
+    },
+    {
+      "at": "2026-12-08T20:46:28.815Z",
+      "state": "inactive"
+    },
+    {
+      "at": "2026-12-08T20:46:31.320Z",
+      "state": "inactive"
+    },
+    {
+      "at": "2026-12-08T20:46:33.833Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:36.340Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:38.852Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:41.368Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:43.879Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:46.399Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:48.917Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:51.433Z",
+      "state": "pending"
+    },
+    {
+      "at": "2026-12-08T20:46:53.940Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:01.040Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:03.550Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:06.063Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:08.572Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:11.085Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:13.607Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:16.120Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:18.631Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:21.156Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:23.663Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:26.174Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:28.686Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:31.195Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:33.704Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:36.210Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:38.717Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:41.229Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:43.740Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:46.250Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:48.765Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:51.269Z",
+      "state": "firing"
+    },
+    {
+      "at": "2026-12-08T20:47:53.777Z",
+      "state": "inactive"
+    }
+  ],
+  "notifications": [
+    {
+      "received": "2026-12-08T20:46:54.549Z",
+      "receiver": "local-webhook",
+      "status": "firing",
+      "alerts": [
+        {
+          "status": "firing",
+          "labels": {
+            "alertname": "HighErrorRate",
+            "severity": "warning"
+          },
+          "annotations": {
+            "description": "Inspect correlation IDs and the failing route, compare recent changes, stop synthetic injection if this is a planned lab test, then verify recovery.",
+            "runbook_url": "http://localhost:8080/notifications",
+            "summary": "More than 5% of API requests fail, with at least 20 requests per minute"
+          },
+          "startsAt": "2026-12-08T20:46:53.532Z",
+          "endsAt": "0001-01-01T00:00:00Z",
+          "generatorURL": "http://a10884c195e0:9090/graph?g0.expr=%28sum%28rate%28http_requests_total%7Bstatus_code%3D~%225..%22%7D%5B1m%5D%29%29+%2F+sum%28rate%28http_requests_total%5B1m%5D%29%29%29+%3E+0.05+and+sum%28increase%28http_requests_total%5B1m%5D%29%29+%3E%3D+20&g0.tab=1",
+          "fingerprint": "d6cf3508d7aadb4f"
+        }
+      ],
+      "groupLabels": {
+        "alertname": "HighErrorRate"
+      },
+      "commonLabels": {
+        "alertname": "HighErrorRate",
+        "severity": "warning"
+      },
+      "commonAnnotations": {
+        "description": "Inspect correlation IDs and the failing route, compare recent changes, stop synthetic injection if this is a planned lab test, then verify recovery.",
+        "runbook_url": "http://localhost:8080/notifications",
+        "summary": "More than 5% of API requests fail, with at least 20 requests per minute"
+      },
+      "externalURL": "http://8d13a0d2d21d:9093",
+      "version": "4",
+      "groupKey": "{}:{alertname=\"HighErrorRate\"}",
+      "truncatedAlerts": 0
+    }
+  ]
+}
