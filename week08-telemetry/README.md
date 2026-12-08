@@ -55,3 +55,6 @@ Use SUBMISSION.txt after adding the real video URL and correcting timestamps to 
 ## References
 - https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
 - https://sre.google/sre-book/monitoring-distributed-systems/
+
+## Repeat the automated checks
+Run `node verify.mjs` from this folder after starting the stack. This changes only demo data and writes fresh evidence; the messaging check briefly kills and restarts its worker. Run it before recording, not during your timed presentation.

@@ -59,3 +59,6 @@ Use SUBMISSION.txt after adding the real video URL and correcting timestamps to 
 ## References
 - https://redis.io/docs/latest/develop/use-cases/cache-aside/
 - https://redis.io/docs/latest/commands/set/
+
+## Repeat the automated checks
+Run `node verify.mjs` from this folder after starting the stack. This changes only demo data and writes fresh evidence; the messaging check briefly kills and restarts its worker. Run it before recording, not during your timed presentation.
