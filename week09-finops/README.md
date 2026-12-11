@@ -31,3 +31,8 @@ Default baseline **$1,592.22/month**. All four changes **$1,105.00/month**, savi
 Install Node.js 22 or later. No npm install is needed. Double-click START.cmd, or run `node server.mjs` and open http://localhost:8099. Run `node --test test.mjs` for independent calculation and boundary checks. The same files can be served by any static host. No credentials, paid AWS resources, or real user data are needed.
 
 See [pricing audit](PRICING-AUDIT.md), [AI prompt log](AI-PROMPT-LOG.md), [QA](QA.md), and [recording guide](RECORDING.txt). Only the four toggle changes affect optimized versus baseline; changes to workload inputs apply to both. Reset clears all toggles and restores workload defaults.
+
+## Public demo
+https://ching202.github.io/ad371-recording-labs/week09-finops/
+
+START.cmd opens the hosted demo. START-LOCAL.cmd starts the optional local server; Node.js is already installed on this computer.

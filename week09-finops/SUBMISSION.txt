@@ -1,6 +1,6 @@
 Week 09 FinOps
 
-Live Demo URL: PENDING PUBLIC STATIC DEPLOYMENT
+Live Demo URL: https://ching202.github.io/ad371-recording-labs/week09-finops/
 GitHub Repository: https://github.com/ching202/ad371-recording-labs/tree/main/week09-finops
 Video Demonstration: [ADD YOUR REAL YOUTUBE LINK AFTER RECORDING]
 
@@ -11,3 +11,4 @@ Timestamps (adjust to final recording):
 5:15 - Trade-offs and conclusion
 
 Prepared with Codex assistance; source, prompt log and verification are in the repository.
+
