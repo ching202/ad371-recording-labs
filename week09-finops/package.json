@@ -1,0 +1,9 @@
+{
+  "name": "ad371-finops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs"
+  }
+}

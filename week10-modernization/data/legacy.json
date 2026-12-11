@@ -1,0 +1,1 @@
+{"users": [{"id": 1, "name": "Demo User"}], "orders": [{"id": "A100", "sku": "BOOK-01", "quantity": 1}], "inventory": [{"sku": "BOOK-01", "available": 24}, {"sku": "KIT-02", "available": 9}]}

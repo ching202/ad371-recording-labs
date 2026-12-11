@@ -1,0 +1,33 @@
+WEEK09 FINOPS — TARGET 6:00, REQUIRED 5:00–7:00
+
+Before recording: open START.cmd, then the calculator. Open PRICING-AUDIT.md in VS Code and evidence/RDS-storage-rate.json. Have DevTools ready (F12). Record face and screen together. Rehearse the wording as cues; Canvas penalizes reading verbatim. Do not shorten below five minutes. The pauses below are for real on-screen actions.
+
+0:00–0:35 — Calculator architecture at top
+“This is my FinOps architecture model for a web API with fifteen million monthly requests. The baseline has four Fargate tasks across two availability zones, a load balancer, Multi-AZ PostgreSQL and object storage. I used Codex to help implement and test the calculator. These are planning estimates, not an actual production bill.”
+[Point to each architecture node. Pause 8 seconds.]
+
+0:35–1:30 — Open PRICING-AUDIT.md and the official RDS evidence
+“The audit checks individual rates and units against AWS sources. One important correction is the starter's database storage profile: five hundred GiB of PostgreSQL gp3 includes twelve thousand baseline IOPS, so two thousand provisioned IOPS is not a valid baseline. I also keep NAT hourly fees separate from NAT processing, internet egress and public IP charges. The generated test fixture initially contained a small compute arithmetic error. Recalculating the formula corrected the expected value before the tests passed.”
+[Show the formula and current RDS SKU; give the audience 12 seconds to read.]
+
+1:30–3:30 — Calculator, toggle one at a time
+“The baseline is about fifteen hundred ninety-two dollars per month. Right-sizing halves each task's CPU and memory, but keeps all four replicas. That saves about three hundred forty dollars. A real rollout still needs memory and peak-load tests.”
+[Click right-sizing, inspect compute row, pause 12 seconds.]
+“The S3 gateway endpoint removes eighty percent of assumed NAT processing bytes. It saves one hundred eight dollars, but the NAT hourly line stays because other destinations still need it.”
+[Click endpoint, inspect both NAT rows, pause 12 seconds.]
+“Same-zone application calls reduce avoidable transfer while keeping cross-zone failover. Finally, lifecycle rules move eligible cold objects to Standard-IA. The model includes retrieval and transition charges rather than treating colder storage as free.”
+[Click locality, then lifecycle; inspect rows, pause 15 seconds.]
+“Together, those changes save about four hundred eighty-seven dollars, or thirty point six percent. Cost per ten thousand requests falls from about a dollar six to seventy-four cents. This is useful only if the workload still meets its service targets.”
+[Point to unit metrics, pause 10 seconds.]
+
+3:30–5:15 — Boundary and responsive QA
+“Now I will test boundaries. Zero requests produces an unavailable unit cost instead of dividing by zero. Fixed infrastructure still costs money. A negative value is constrained safely, and ten million users does not break the calculation. Reset restores the original workload and clears the optimizations.”
+[Set requests to 0; users to 0; NAT to -1; users to 10000000. Show results after each. Click Reset. Allow 35 seconds.]
+“The independent tests cover all sixteen toggle combinations and check that optimized cost plus savings equals baseline.”
+[Terminal: node --test test.mjs. Show passing output. Pause 10 seconds.]
+“I am switching to a mobile viewport to check the layout. The controls stack vertically, and the cost table remains usable. The normal page load has no unhandled script errors.”
+[F12, Ctrl+Shift+M, select a narrow phone width. Scroll. Return desktop; show Console and Network. Allow 25 seconds.]
+
+5:15–6:10 — Conclusion and scope
+“I would keep the database's redundancy and test smaller task sizes against a p95 latency target before accepting savings. I would not buy a commitment based on an untested peak fleet. This model excludes services such as paid support and excess logging, and it assumes the account's free egress allowance is available. The next step is comparing measured usage and service health with the estimate. The decision is whether the lower unit cost still delivers the availability and response time users need.”
+[Return to all four toggles and summary. Explain one trade-off in your own words. Stop between 5:00 and 7:00.]

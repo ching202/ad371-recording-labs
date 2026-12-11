@@ -1,0 +1,8 @@
+{
+  "name": "ad371-strangler",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test.mjs"
+  }
+}

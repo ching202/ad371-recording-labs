@@ -1,0 +1,292 @@
+Assignment: FinOps Architecture: Cost Modeling, Waste Analysis, and Optimization Modeling
+Assignment: FinOps Architecture: Cost Modeling, Waste Analysis, and Optimization Modeling
+Due: Sun Dec 13, 2026 11:59pm
+Due: Sun Dec 13, 2026 11:59pm
+Ungraded, 100 Possible Points
+100 Points Possible
+Attempt
+In Progress
+NEXT UP: Submit Assignment
+Add Comment
+Unlimited Attempts Allowed
+Available: Sep 28, 2026 12:00am until Dec 13, 2026 11:59pm
+Available: Sep 28, 2026 12:00am until Dec 13, 2026 11:59pm
+Details
+Objective & Overview
+
+In production cloud environments, software architects are directly responsible for the financial viability of their systems. An architecture that achieves 10ms latency with 99.999% availability is an engineering failure if its infrastructure bill bankrolls the company into bankruptcy.
+
+Cost optimization is not simply shutting down servers over the weekend; it requires FinOps discipline:
+
+Bill of Materials (BOM) & Baseline Cost Modeling: Mapping every component of a workload (Compute, Managed DB, Storage, Egress Data Transfer, NAT Gateways, Cache) to actual cloud pricing engines.
+Identifying Architectural Leaks: Pinpointing non-obvious cost drivers, such as idle over-provisioning, inter-AZ network egress, excessive high-frequency API calls, un-tiered storage, and NAT Gateway data processing fees.
+Modeling Concrete Optimizations: Proposing architectural alternatives (e.g., right-sizing, Spot/preemptible batch fleets, Savings Plans/Reserved Instances, CDN edge caching, VPC endpoints) and quantifying the financial impact on Unit Economics (e.g., cost per user or cost per 10,000 requests) while protecting latency and availability SLAs.
+
+When developers use AI to generate cost analyses, LLMs frequently introduce critical flaws:
+
+Hallucinating completely inaccurate or outdated cloud pricing numbers (e.g., guessing rates that are 5x too high or low).
+Ignoring non-obvious line items like data egress charges, inter-AZ traffic fees, and NAT Gateway processing taxes.
+Recommending dangerous cuts (e.g., advising moving a mission-critical database to a single Spot instance) that obliterate production availability.
+
+In this assignment, you will:
+
+Analyze a realistic baseline application architecture with defined traffic and resource profiles.
+Build an interactive Cost Calculator / FinOps Dashboard web application (e.g., in React, Vue, Next.js, or Python Streamlit) that models the baseline cloud spend, simulates architectural optimizations, and visualizes the before-and-after cost savings.
+Use an AI tool to generate the initial cost breakdown and scaffold the dashboard application.
+Audit and verify the AI-generated pricing against official cloud vendor pricing calculators (AWS, Azure, or GCP).
+Execute a structured Web Project QA test suite to prove calculation accuracy, responsive UI design, and input edge-case handling.
+Deploy and submit your project with a live URL, GitHub repository, AI prompt log, and a video walkthrough.
+Step-by-Step Instructions
+Step 1: Prompt the AI for an Initial Draft
+
+Pick a typical multi-tier web application profile (e.g., 50,000 daily active users, 15 million monthly API requests, 2 TB of media storage, and a PostgreSQL database).
+
+Sample Initial Prompt for Students to Copy & Adapt:
+
+Plaintext
+
+Act as a senior Cloud Solutions Architect and FinOps specialist. I need to model and optimize the monthly cloud infrastructure costs for a web application hosted on [AWS/GCP/Azure].
+
+Â 
+
+The Baseline Application Profile:
+
+- Compute: 4x always-on VMs (e.g., t3.xlarge / 4 vCPU, 16GB RAM) running On-Demand at ~18% average CPU utilization.
+
+- Database: 1x Multi-AZ Managed PostgreSQL instance (e.g., db.m5.large, 2 vCPU, 8GB RAM, 500GB GP3 SSD, 2000 provisioned IOPS).
+
+- Networking & Egress: Public NAT Gateway processing 3 TB/month of outbound traffic, plus 2 TB/month internet egress.
+
+- Storage: 5 TB of S3 Standard object storage receiving 500,000 PUT requests and 2,000,000 GET requests monthly.
+
+- Caching: None currently implemented.
+
+Â 
+
+Deliverables:
+
+A detailed monthly cost breakdown table showing line-item estimates for Compute, Database, Networking, and Storage.
+An Architectural Optimization Plan detailing at least 4 specific changes (e.g., Compute Right-Sizing + 1-Year Savings Plan, introducing a Redis cache to downscale DB, adding a CDN/VPC Endpoint to slash NAT data fees, and implementing S3 lifecycle policies).
+An Interactive Web Application / Cost Calculator (HTML/JS/React or Python Streamlit):
+
+Â Â Â - Allows users to toggle optimization levers (e.g., switch On-Demand to Savings Plan, toggle CDN/VPC endpoints on/off, adjust database instance sizes).
+
+Â Â Â - Dynamically recalculates and displays: Monthly Baseline Cost, Optimized Cost, Total Dollar Savings, and Percentage Saved.
+
+Â Â Â - Includes a visual comparison chart (bar or breakdown).
+
+Â 
+
+Provide the code for the web application, the mathematical formulas used, and the line-item pricing assumptions.
+
+Â 
+
+Step 2: Audit & Verify the AI Output (FinOps Reality Check)
+
+Before accepting the AI's figures and incorporating them into your calculator, verify the output against this Cloud Pricing Audit Checklist:
+
+Pricing Hallucination Check: Did the AI hallucinate random unit prices? Cross-reference its numbers with the official vendor documentation (e.g., the official AWS/Azure/GCP Pricing Calculator). Document any discrepancies you corrected.
+The "Hidden Egress / NAT Gateway" Tax: Did the AI account for data transfer processing fees ($0.045 per GB for NAT Gateways in AWS) and cross-AZ egress charges, or did it assume all networking is free?
+Availability Safeguards: Did the AI recommend an optimization that violates basic resilience rulesâ€”such as removing multi-AZ redundancy on a production primary database or running stateful workloads on Spot instances without persistent storage?
+Formula & Math Verification: Check the calculation logic in the dashboard code: do the slider/toggle formulas apply compounded discounts properly, or are there off-by-one/NaN computation errors?
+Step 3: Web Project Testing & Quality Assurance (QA) Checklist
+
+Run your cost-optimization web application through this QA framework. You will demonstrate these live in your recording:
+
+[ ] 1. Functional Calculation Verification:
+Baseline total correctly sums all default infrastructure line items.
+Toggling optimization controls (e.g., turning on Savings Plans, adjusting compute size) updates the monthly total and savings summary in real time without requiring a page refresh.
+Calculations maintain mathematical integrity: Total Optimized Cost + Total Savings = Baseline Cost.
+[ ] 2. Boundary & Edge-Case Input Testing:
+Entering extreme values into any inputs (e.g., 0 traffic, negative numbers, or 10,000,000 users) does not cause NaN, broken layouts, or infinite loops.
+Resetting controls returns the application cleanly to baseline defaults.
+[ ] 3. UI & Responsive Design:
+The calculator and comparison charts render cleanly on both desktop (1920x1080) and mobile viewports (via DevTools device emulation).
+No broken layout grids, misaligned tables, or overlapping text labels.
+[ ] 4. Browser Console & Asset Health:
+DevTools Console is completely clean with zero unhandled JavaScript exceptions, rendering warnings, or broken asset 404s.
+Network tab confirms fast client-side performance and clean bundle loading.
+Video Demonstration Requirements (5 to 7 Minutes)
+
+Your video must include your screen and webcam/face simultaneously (e.g., recorded via Loom, OBS, Zoom, or Panopto):
+
+0:00 â€“ 1:30 | Architecture & AI FinOps Audit:
+Present your baseline architecture diagram. Walk through the initial AI cost breakdown and highlight at least one major hallucinated price, hidden network fee, or unrealistic cut you identified and corrected using official cloud vendor documentation.
+1:30 â€“ 3:30 | Live Calculator Functionality & Optimization Scenarios:
+Demonstrate the live web application. Walk through the baseline spend, toggle each architectural optimization (e.g., CDN caching, compute right-sizing, reserved capacity), and show the resulting financial savings and unit-cost improvements.
+3:30 â€“ 5:15 | QA Checklist & DevTools Testing:
+Walk through the QA Checklist live:
+Test slider boundaries and edge cases (e.g., setting volume to zero or maximum).
+Toggle mobile view in DevTools to demonstrate responsive design.
+Inspect the browser DevTools Console on screen to prove zero runtime errors.
+5:15 â€“ 6:30 | Conclusion & Architectural Synthesis:
+Conclude with a brief reflection on how architects balance cost reductions against the non-negotiables of latency and availability SLAs.
+Deliverables & Submission Template
+
+Paste the following into your LMS submission box:
+
+Markdown
+
+### Week 09 Hands-On Assignment Submission
+
+Â 
+
+* **Live Demo URL:** https://your-cost-optimizer.vercel.app (e.g., Vercel, Netlify, Render, or Streamlit Cloud)
+
+* **GitHub Repository:** https://github.com/your-username/week09-finops-cost-optimizer
+
+* **Video Demonstration:** https://youtu.be/your-video-id (Unlisted or Public)
+
+Â 
+
+#### Video Timestamps:
+
+* 0:00 - Baseline Architecture & AI Pricing Audit
+
+* 1:30 - Live FinOps Calculator Demo & Optimization Levers
+
+* 3:30 - QA Testing: Responsive Views, Boundary Checks & DevTools Health
+
+* 5:15 - Unit Economics & SLA Synthesis
+
+Â 
+
+GitHub Repository README.md Requirements
+
+Your repository's README.md must include:
+
+Architecture Overview & Baseline Workload: Description of the target application, traffic profile, and initial infrastructure bill of materials.
+Optimization Strategy Table: A clean Markdown table detailing:
+Optimization Strategy (e.g., Right-sizing + Compute Savings Plan).
+Trade-off / SLA Impact (e.g., 1-year financial commitment, slightly reduced CPU headroom).
+Estimated Monthly Dollar & Percentage Savings.
+Setup & Execution Guide: Clear instructions to install dependencies and run the calculator locally (e.g., npm install && npm run dev or pip install -r requirements.txt && streamlit run app.py).
+AI Disclosure & Prompt Appendix:
+AI tool(s) used (ChatGPT, Claude, Gemini, etc.).
+The exact prompts submitted.
+A summary of what the AI produced correctly versus what pricing inaccuracies or hidden network costs you had to manually correct using official vendor documentation.
+QA Test Summary: Completed checklist documenting calculation tests, edge cases, responsive checks, and DevTools health.
+Grading Rubric (Total: 100 Points)
+
+Criteria
+
+	
+
+Exceptional (Full Points)
+
+	
+
+Proficient
+
+	
+
+Needs Revision
+
+
+
+
+Architectural Cost Modeling & FinOps Rigor (25 pts)
+
+	
+
+Baseline costs are verified against official vendor pricing; captures subtle cost drivers (NAT gateways, egress, storage tiers); proposes realistic optimizations that protect availability.
+
+	
+
+Detailed cost breakdown, but misses subtle networking/egress charges or uses slightly unverified pricing estimates.
+
+	
+
+Highly inaccurate, hallucinated pricing; or proposes reckless cuts (e.g., moving production databases to Spot instances).
+
+
+
+
+Interactive Calculator Implementation (25 pts)
+
+	
+
+Functional, interactive web application/dashboard; dynamic recalculations update smoothly without reloads; mathematical formulas are accurate and reflect real pricing structures.
+
+	
+
+Application functions and calculates savings, but interactions are clunky, missing visual charts, or limited in optimization toggles.
+
+	
+
+Calculator fails to run, has broken calculation math (NaN), or provides only a static hardcoded table without interactivity.
+
+
+
+
+AI Audit & README Documentation (15 pts)
+
+	
+
+README.md thoroughly documents setup, includes exact prompts, and provides a clear critique of the AIâ€™s pricing hallucinations and hidden cloud cost omissions.
+
+	
+
+README.md includes setup and prompts, but provides minimal reflection on the AI output or pricing verification.
+
+	
+
+Missing setup instructions, missing prompt logs, or no disclosure of AI usage.
+
+
+
+
+QA Checklist & Live Verification (15 pts)
+
+	
+
+Video clearly proves all checklist points live: dynamic recalculation accuracy, boundary/edge-case inputs, DevTools console inspection, and responsive layout verification.
+
+	
+
+Demonstrates the calculator in the video, but skips edge-case input testing, responsive checks, or DevTools inspection.
+
+	
+
+Skips live testing demonstration or ignores math/console errors on screen.
+
+
+
+
+Video Presentation & Presence (20 pts)
+
+	
+
+Professional webcam + screen recording; clear audio; active camera eye contact; clean visual pacing landing strictly between 5:00 and 7:00 minutes.
+
+	
+
+Good delivery, but relies heavily on notes, has minor audio issues, or runs slightly under/over the time limit (by 30â€“60s).
+
+	
+
+No webcam/face visible, unintelligible audio, reads script verbatim, or significant timing violations (>2 mins off).
+
+Â 
+
+View keyboard shortcuts
+Edit
+View
+Insert
+Format
+Tools
+Table
+12pt
+Paragraph
+p
+Updated HTML allowlist
+View keyboard shortcuts
+Accessibility Checker
+0 words
+Switch to the html editor
+Fullscreen
+Previous Module
+Previous
+Submit Assignment
+Next Module
+Next

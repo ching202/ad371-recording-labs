@@ -1,0 +1,44 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json",
+  "product": {
+    "sku": "J7S7KD4WFDNQWKNX",
+    "productFamily": "Database Storage",
+    "attributes": {
+      "servicecode": "AmazonRDS",
+      "location": "US East (N. Virginia)",
+      "locationType": "AWS Region",
+      "storageMedia": "SSD",
+      "volumeType": "General Purpose-GP3",
+      "minVolumeSize": "5 GB",
+      "maxVolumeSize": "16 TB",
+      "engineCode": "14",
+      "databaseEngine": "PostgreSQL",
+      "deploymentOption": "Multi-AZ",
+      "usagetype": "RDS:Multi-AZ-GP3-Storage",
+      "operation": "CreateDBInstance:0014",
+      "regionCode": "us-east-1",
+      "servicename": "Amazon Relational Database Service"
+    }
+  },
+  "terms": {
+    "J7S7KD4WFDNQWKNX.JRTCKXETXF": {
+      "offerTermCode": "JRTCKXETXF",
+      "sku": "J7S7KD4WFDNQWKNX",
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "priceDimensions": {
+        "J7S7KD4WFDNQWKNX.JRTCKXETXF.6YS6EN2CT7": {
+          "rateCode": "J7S7KD4WFDNQWKNX.JRTCKXETXF.6YS6EN2CT7",
+          "description": "$0.23 per GB-month of provisioned GP3 storage for Multi-AZ deployments running PostgreSQL",
+          "beginRange": "0",
+          "endRange": "Inf",
+          "unit": "GB-Mo",
+          "pricePerUnit": {
+            "USD": "0.2300000000"
+          },
+          "appliesTo": []
+        }
+      },
+      "termAttributes": {}
+    }
+  }
+}

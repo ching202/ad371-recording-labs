@@ -1,0 +1,14 @@
+ Container ad371-modernization-legacy-1 Stopping 
+ Container ad371-modernization-legacy-1 Stopped 
+Legacy stopped: users=502; inventory=200 for 10/10 requests; no legacy dependency. Normal inventory samples (ms): 9.4, 5.9, 7.8, 7.5, 8.6, 11.7, 6.0, 4.4, 5.9, 6.1
+ Container ad371-modernization-legacy-1 Starting 
+ Container ad371-modernization-legacy-1 Started 
+✔ routing, live cutover, validation and physical container fault isolation (5828.4948ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5931.334

@@ -1,0 +1,15 @@
+✔ manual BOM agrees to cent (2.0555ms)
+✔ endpoint removes only S3 NAT bytes (0.4333ms)
+✔ right sizing keeps redundancy and RDS unchanged (0.3397ms)
+✔ all 16 combinations reconcile and remain finite (0.4575ms)
+✔ zero traffic retains fixed spend and avoids division by zero (1.1345ms)
+✔ invalid, negative and huge inputs normalize (0.2827ms)
+✔ IA includes retrieval and transitions (0.1329ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.6807

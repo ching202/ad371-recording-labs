@@ -1,0 +1,26 @@
+name: ad371-modernization
+services:
+  legacy:
+    build: .
+    environment:
+      ROLE: legacy
+      PORT: 3001
+    networks: [private]
+  modern:
+    build: .
+    environment:
+      ROLE: modern
+      PORT: 3002
+    networks: [private]
+  gateway:
+    build: .
+    command: [node, gateway.mjs]
+    environment:
+      LEGACY_URL: http://legacy:3001
+      MODERN_URL: http://modern:3002
+    ports: ["127.0.0.1:8100:8080"]
+    depends_on: [legacy, modern]
+    networks: [private]
+networks:
+  private:
+    driver: bridge

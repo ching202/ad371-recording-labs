@@ -1,0 +1,33 @@
+WEEK10 MODERNIZATION — TARGET 6:00, REQUIRED 5:00–7:00
+
+Before recording: run START.cmd. Open dashboard localhost:8100 and MIGRATION-PLAN.md in VS Code. Open PowerShell in this assignment folder. Record face and screen together. Use this wording to rehearse, not as text on the screen. All commands below affect this demo's containers.
+
+0:00–1:30 — Diagram and migration plan
+“This prototype extracts inventory from a retail monolith. Clients keep one gateway address. Users and orders remain in the legacy process, while inventory moves into a separate service and data snapshot. I used Codex for implementation and verification. The scope is a local, read-only teaching prototype.”
+[Show diagram, pause 8 seconds.]
+“The first scaffold had independent JSON files but no ongoing data synchronization. The migration plan makes that gap explicit: production would need a full load, change capture, reconciliation and a clear system of record. AWS DMS can move database data and ongoing changes. Docker packages services, but does not migrate business logic or data by itself. Server rehosting is a different job from extracting a domain.”
+[Open tool table and phased plan, pause 12 seconds.]
+“I would begin with compatible reads, compare responses, then increase traffic gradually. Write ownership needs a separate cutover plan. I would avoid independent dual writes because one write can succeed while the other fails.”
+
+1:30–3:15 — Live routing and cutover
+“Every browser request goes to localhost port eighty-one hundred. First, users and orders come from the legacy monolith. Inventory comes from the modern service. Each result identifies the backend and shows measured response time.”
+[Click Test all routes; point to 200 statuses and backend labels. Pause 15 seconds.]
+“I can route inventory back to legacy without changing the client path. The payload contract stays compatible. Switching it forward again changes the backend without restarting the gateway.”
+[Click rollback, GET inventory, route modern, GET inventory. Pause 20 seconds.]
+“That demonstrates an incremental routing change. It does not prove an enterprise zero-downtime migration. The control resets on gateway restart, and production would require authorization, an audit trail and redundant ingress.”
+[F12, Network, Fetch/XHR, Test all routes. Show the single origin. Pause 15 seconds.]
+
+3:15–5:15 — Stop a real container
+“I will now stop the legacy process. The modern service should remain available because it owns a separate snapshot and never calls the monolith.”
+Run: docker compose stop legacy
+[Wait for the Stopped confirmation. Return to the dashboard, click Test all routes.]
+“Users and orders now return a clean five-oh-two error. Inventory still returns two hundred. The gateway limits upstream waiting and gives the client a structured error instead of hanging indefinitely. A deliberate failed network request may appear red in DevTools; the interface handles it.”
+[Inspect the three responses and Network status codes. Pause 20 seconds.]
+Run: docker compose start legacy
+[Test all routes again; wait until all return 200.]
+“The legacy routes recover. The automated test also checks malformed input, invalid routes, rollback and recovery. The mobile view keeps the controls and results readable.”
+[Show Console under normal operation; Ctrl+Shift+M and narrow viewport. Scroll. Return desktop. Allow 25 seconds.]
+
+5:15–6:15 — Close
+“The prototype demonstrates failure isolation and stable ingress, but it has important limits. It does not implement live CDC, authentication or write migration. Production rollback after new writes would need reconciliation, not just a route switch. My roadmap assigns one domain owner and an exit gate to each phase, using error rate, data checks and latency to decide whether to proceed. Each extraction should ship a useful customer improvement. I would retire the old path only after callers and data ownership have moved. That keeps modernization from becoming an endless rewrite.”
+[Point to migration phases and rollback gate. Explain a trade-off in your own words. Stop between 5:00 and 7:00.]

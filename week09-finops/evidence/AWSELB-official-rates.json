@@ -1,0 +1,326 @@
+{
+  "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/us-east-1/index.json",
+  "publicationDate": "2026-12-10T17:54:11Z",
+  "rates": [
+    {
+      "sku": "CRFKQRKTWWE5C7SJ",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "ELB for Envoy load balancer hourly usage",
+        "usagetype": "LoadBalancerUsage",
+        "operation": "LoadBalancing:Envoy",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0275 per Hrs for LoadBalancing:Envoy:LoadBalancing:Envoy ",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0275000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "EDHJ7C7GACPZJCP9",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "ELB for Envoy load balancer capacity units-hr",
+        "usagetype": "LCUUsage",
+        "operation": "LoadBalancing:Envoy",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.01 per used envoy load balancer capacity unit-hour",
+      "unit": "LCU-Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0100000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "YKBGGP5EBGDU9T5W",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "LoadBalancer hourly usage by Network Load Balancer",
+        "usagetype": "LoadBalancerUsage",
+        "operation": "LoadBalancing:Network",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0225 per Network LoadBalancer-hour (or partial hour)",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0225000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "Y57U68FTH7H6FZ2H",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Outposts",
+        "group": "ELB:Balancing",
+        "groupDescription": "LoadBalancer hourly usage by Application Load Balancer on Outposts",
+        "usagetype": "Outposts-LoadBalancerUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0225 per Hrs for Outposts-LoadBalancerUsage:LoadBalancing:Application in US East (N. Virginia)",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0225000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "XZ2DR556MD28P9WJ",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Used Network Load Balancer capacity units-hr",
+        "usagetype": "LCUUsage",
+        "operation": "LoadBalancing:Network",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.006 per used Network load balancer capacity unit-hour (or partial hour)",
+      "unit": "LCU-Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0060000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "E5XGQ39XF9YKZHHT",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "TSM hourly usage by Network Load Balancer",
+        "usagetype": "TS-LoadBalancerUsage",
+        "operation": "LoadBalancing:Network",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.005 per associated Network load balancer Trust Store unit-hour",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0050000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "CP5ZUMA7RSCUNUVK",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Reserved Application Load Balancer capacity units-hr",
+        "usagetype": "ReservedLCUUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.008 per reserved application load balancer capacity unit-hour",
+      "unit": "ReservedLCU-Hr",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0080000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "P2XGEJ8N3KU52WA8",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Used Application Load Balancer capacity units-hr",
+        "usagetype": "LCUUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+      "unit": "LCU-Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0080000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "9AHXFTCYGJPK28YN",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Reserved Gateway Load Balancer capacity units-hr",
+        "usagetype": "ReservedLCUUsage",
+        "operation": "LoadBalancing:Gateway",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.004 per ReservedLCU-Hr gateway load balancer capacity unit-hour",
+      "unit": "ReservedLCU-Hr",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0040000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "AS5EPCYNHYT9UZEZ",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Reserved Network Load Balancer capacity units-hr",
+        "usagetype": "ReservedLCUUsage",
+        "operation": "LoadBalancing:Network",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.006 per reserved Network load balancer capacity unit-hour",
+      "unit": "ReservedLCU-Hr",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0060000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "EBFBY6XVZMVA2MJP",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "Used Gateway Load Balancer capacity units-hr",
+        "usagetype": "LCUUsage",
+        "operation": "LoadBalancing:Gateway",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0040 per used Gateway load balancer capacity unit-hour (or partial hour) in US East (N. Virginia)",
+      "unit": "LCU-Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0040000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "P8UHXAWNGFFB3K8T",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Outposts",
+        "group": "ELB:Balancing",
+        "groupDescription": "Used Application Load Balancer capacity On Outposts units-hr",
+        "usagetype": "Outposts-LCUUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0 per LCU-Hrs for Outposts-LCUUsage:LoadBalancing:Application in US East (N. Virginia)",
+      "unit": "LCU-Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0000000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "6XT9C7FFNQ3T39YK",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "LoadBalancer hourly usage by Classic Load Balancer",
+        "usagetype": "LoadBalancerUsage",
+        "operation": "LoadBalancing",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.025 per LoadBalancer-hour (or partial hour)",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0250000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "4XCKHVEY2F7FVHE3",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "LoadBalancer hourly usage by Gateway Load Balancer",
+        "usagetype": "LoadBalancerUsage",
+        "operation": "LoadBalancing:Gateway",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0125 per Gateway LoadBalancer-hour (or partial hour) US East (N. Virginia)",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0125000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "37CUWUT8GSNQEPUV",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "LoadBalancer hourly usage by Application Load Balancer",
+        "usagetype": "LoadBalancerUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.0225 per Application LoadBalancer-hour (or partial hour)",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0225000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    },
+    {
+      "sku": "T953TK5KT4BSUVBU",
+      "attributes": {
+        "servicecode": "AWSELB",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "group": "ELB:Balancing",
+        "groupDescription": "TS hourly usage by Application Load Balancer",
+        "usagetype": "TS-LoadBalancerUsage",
+        "operation": "LoadBalancing:Application",
+        "regionCode": "us-east-1",
+        "servicename": "Elastic Load Balancing"
+      },
+      "description": "$0.005 per associated Application load balancer Trust Store unit-hour ",
+      "unit": "Hrs",
+      "beginRange": "0",
+      "endRange": "Inf",
+      "usd": "0.0050000000",
+      "effectiveDate": "2026-11-01T00:00:00Z"
+    }
+  ]
+}
