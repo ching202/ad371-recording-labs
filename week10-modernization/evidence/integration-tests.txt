@@ -1,14 +1,17 @@
+node --test test.mjs
  Container ad371-modernization-legacy-1 Stopping 
  Container ad371-modernization-legacy-1 Stopped 
-Legacy stopped: users=502; inventory=200 for 10/10 requests; no legacy dependency. Normal inventory samples (ms): 9.4, 5.9, 7.8, 7.5, 8.6, 11.7, 6.0, 4.4, 5.9, 6.1
+Legacy stopped: users/orders=502; inventory=200 for 10/10 requests; no legacy dependency. Normal inventory samples (ms): 9.1, 10.1, 13.3, 5.0, 12.7, 9.2, 8.7, 5.9, 8.0, 6.2
  Container ad371-modernization-legacy-1 Starting 
  Container ad371-modernization-legacy-1 Started 
-✔ routing, live cutover, validation and physical container fault isolation (5828.4948ms)
-ℹ tests 1
-ℹ suites 0
-ℹ pass 1
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 5931.334
+âœ” routing, live cutover, validation and physical container fault isolation (7655.4859ms)
+â„¹ tests 1
+â„¹ suites 0
+â„¹ pass 1
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 7848.429
+
+Exit code: 0

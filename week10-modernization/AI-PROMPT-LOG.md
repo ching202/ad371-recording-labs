@@ -10,3 +10,7 @@ The full Canvas assignment supplied the detailed specification; its exact retrie
 
 ## Audit
 See MIGRATION-PLAN.md for the specific checks, corrections and remaining limits. Recording remains the student's work.
+
+## December 11 recording preparation
+
+User requested review of the webcam recording, a separately captured demo, and top-left alignment. Codex captured actual Chrome and Docker interactions, discovered the failed-legacy DNS regression, added upstream.mjs, strengthened test.mjs to check both failed legacy routes, and verified the correction. Demo capture and video editing were performed by Codex; webcam narration is the student recording.
